@@ -164,22 +164,22 @@ async def async_setup_entry(hass, entry):
         await fast_coordinator.async_config_entry_first_refresh()
 
     alarm_device_id = (DOMAIN, f"{spc.serial_number}-alarm")
-    alarm_device_info = DeviceInfo({
-        "identifiers": {alarm_device_id},
-        "name": (spc.site or "SPC Panel"),
-        "manufacturer": MANUFACTURER,
-        "model": spc.model,
-        "serial_number": spc.serial_number,
-    })
+    alarm_device_info = DeviceInfo(
+        identifiers={alarm_device_id},
+        name=(spc.site or "SPC Panel"),
+        manufacturer=MANUFACTURER,
+        model=spc.model,
+        serial_number=spc.serial_number,
+    )
 
     def get_zone_device_info(zone):
-        return DeviceInfo({
-            "identifiers": {(DOMAIN, f"{spc.serial_number}-zone{zone["zone_id"]}")},
-            "name": f"Zone {zone["zone_id"]} {zone["zone_name"]}",
-            "manufacturer": MANUFACTURER,
-            "model": f"{spc.model} Zone",
-            "via_device": alarm_device_id,
-        })
+        return DeviceInfo(
+            identifiers={(DOMAIN, f"{spc.serial_number}-zone{zone["zone_id"]}")},
+            name=f"Zone {zone["zone_id"]} {zone["zone_name"]}",
+            manufacturer=MANUFACTURER,
+            model=f"{spc.model} Zone",
+            via_device=alarm_device_id,
+        )
 
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][entry.entry_id] = {
